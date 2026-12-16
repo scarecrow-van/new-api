@@ -49,8 +49,9 @@ BUILD
     tar -xf source.tar -C image LICENSE NOTICE THIRD-PARTY-LICENSES.md Dockerfile
     [[ -f src/new-api && ! -L src/new-api ]]
     mv src/new-api image/new-api
-    sed -i -e '1,/^FROM debian:/{ /^FROM debian:/!d; }' \
+    sed -i -e 's/\r$//' -e '1,/^FROM debian:/{ /^FROM debian:/!d; }' \
       -e 's|^COPY --from=builder2 /build/new-api /$|COPY new-api /|' image/Dockerfile
+    grep -qx 'COPY new-api /' image/Dockerfile
     if [[ -n ${NEW_API_REGISTRY_MIRROR:-} ]]; then
       [[ $NEW_API_REGISTRY_MIRROR =~ ^[a-zA-Z0-9.:-]+$ ]]
       sed -i "s|^FROM debian:|FROM $NEW_API_REGISTRY_MIRROR/library/debian:|" image/Dockerfile

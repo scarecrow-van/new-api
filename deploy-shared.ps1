@@ -26,7 +26,7 @@ if ($LASTEXITCODE -ne 0 -or $sha -cnotmatch '^[0-9a-f]{40}$') { throw 'Cannot id
 $dir = "/api-work/release-$sha"
 $archive = Join-Path ([IO.Path]::GetTempPath()) "new-api-$([guid]::NewGuid()).tgz"
 try {
-    git -C $PSScriptRoot archive --format=tar.gz -o $archive $sha
+    git -C $PSScriptRoot -c core.autocrlf=false archive --format=tar.gz -o $archive $sha
     if ($LASTEXITCODE -ne 0) { throw 'Archive failed' }
     $digest = (Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant()
     Invoke-SharedHost "mkdir -m 711 $dir"
