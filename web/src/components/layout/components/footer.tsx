@@ -142,6 +142,17 @@ export function Footer(props: FooterProps) {
     </a>
   )
 
+  const filingLink = (
+    <a
+      href='https://beian.miit.gov.cn/'
+      target='_blank'
+      rel='noopener noreferrer'
+      className='text-muted-foreground hover:text-foreground mt-4 block text-center text-xs transition-colors hover:underline'
+    >
+      蜀ICP备2026062405号-2
+    </a>
+  )
+
   if (footerHtml) {
     return (
       <footer
@@ -162,6 +173,7 @@ export function Footer(props: FooterProps) {
               {aboutLink}
             </div>
           </div>
+          {filingLink}
         </div>
       </footer>
     )
@@ -221,6 +233,7 @@ export function Footer(props: FooterProps) {
           </div>
           <div className='text-muted-foreground text-xs'>{aboutLink}</div>
         </div>
+        {filingLink}
       </div>
     </footer>
   )
