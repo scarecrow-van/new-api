@@ -202,31 +202,33 @@ function renderBlock(block: DocsBlock) {
       )
     case 'table':
       return (
-        <table>
-          <thead>
-            <tr>
-              {block.headers.map((header) => (
-                <th key={header}>{header}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {block.rows.map((row) => (
-              <tr key={row.map(inlineTextOf).join('|')}>
-                {row.map((cell, cellIndex) => (
-                  <td
-                    key={
-                      block.headers[cellIndex] ??
-                      inlineTextOf(cell).slice(0, 20)
-                    }
-                  >
-                    <InlineText parts={cell} />
-                  </td>
+        <div className='overflow-x-auto'>
+          <table>
+            <thead>
+              <tr>
+                {block.headers.map((header) => (
+                  <th key={header}>{header}</th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {block.rows.map((row) => (
+                <tr key={row.map(inlineTextOf).join('|')}>
+                  {row.map((cell, cellIndex) => (
+                    <td
+                      key={
+                        block.headers[cellIndex] ??
+                        inlineTextOf(cell).slice(0, 20)
+                      }
+                    >
+                      <InlineText parts={cell} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )
     case 'kv':
       return (
