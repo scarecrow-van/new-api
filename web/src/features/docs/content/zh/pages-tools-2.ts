@@ -163,7 +163,7 @@ const trae: DocsPage = {
     {
       kind: 'kv',
       rows: [
-        ['服务商名称', ['任意名称，如 New API']],
+        ['服务商名称', ['任意名称，如 TokenCC']],
         ['API Endpoint / Base URL', [{ code: '%SERVER%/v1' }]],
         [
           'API Key',
@@ -438,7 +438,7 @@ const desktop: DocsPage = {
     {
       kind: 'kv',
       rows: [
-        ['名称', ['任意名称，如 New API']],
+        ['名称', ['任意名称，如 TokenCC']],
         ['API URL', [{ code: '%SERVER%/v1' }]],
         [
           'API Key',

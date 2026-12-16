@@ -227,7 +227,7 @@ const codex: DocsPage = {
       kind: 'code',
       lang: 'toml',
       code: `[model_providers.newapi]
-name = "New API"
+name = "TokenCC"
 base_url = "%SERVER%/v1"
 env_key = "NEWAPI_API_KEY"
 wire_api = "responses"
